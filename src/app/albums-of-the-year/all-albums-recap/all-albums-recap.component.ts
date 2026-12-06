@@ -77,10 +77,14 @@ export class AllAlbumsRecapComponent implements OnInit {
                     })
                 }
             }
-            this.linearGradients.push(album.color != null ? album.color : this.defaultGradient)
+            this.linearGradients.push(album.color != null ? this.patchColor(album.color) : this.defaultGradient)
             aggregatedSongs.push(aggregatedSongsPerAlbum);
         }
         return aggregatedSongs;
+    }
+
+    private patchColor(color: string): string {
+        return color.length > 0 && color[0] === '#' ? color : '#' + color;
     }
 
 }

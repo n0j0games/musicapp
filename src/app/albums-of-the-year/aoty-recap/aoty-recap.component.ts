@@ -33,8 +33,8 @@ export class AotyRecapComponent implements OnInit {
         linearGradients: string[],
         maxAlbums: number
     }|null>(null)
-    allowedYears = ['0', '0000', '2025', '2024', '2023', '2022'];
-    maxAlbumsPerAllowedYear = [100, 100, 50, 50, 35, 35]
+    allowedYears = ['0', '0000', '2026', '2025', '2024', '2023', '2022'];
+    maxAlbumsPerAllowedYear = [100, 100, 30, 50, 50, 35, 35]
     maxAlbums = 25;
     defaultGradient: string = "#252525";
     linearGradients: string[] = [];
@@ -104,17 +104,25 @@ export class AotyRecapComponent implements OnInit {
                 this.logger.debug(album, "undef songs")
             } else {
                 for (let i = 0; i < 1; i++) {
-                    aggregatedSongsPerAlbum.push({
-                        track: album.songs[i].title,
-                        url: album.songs[i].preview_url,
-                        artist: album.artist
-                    })
+                    if (album.songs[i]) {
+                        aggregatedSongsPerAlbum.push({
+                            track: album.songs[i].title,
+                            url: album.songs[i].preview_url,
+                            artist: album.artist
+                        });
+                    }
                 }
             }
-            this.linearGradients.push(album.color != null ? album.color : this.defaultGradient)
+            this.linearGradients.push(album.color != null ? this.patchColor(album.color) : this.defaultGradient)
             aggregatedSongs.push(aggregatedSongsPerAlbum);
         }
         return aggregatedSongs;
+    }
+
+    private patchColor(color: string): string {
+        const foo = color.length > 0 && color[0] === '#' ? color : '#' + color;
+        console.log(foo);
+        return foo;
     }
 
     protected readonly Math = Math;
